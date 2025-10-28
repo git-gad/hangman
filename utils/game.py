@@ -1,12 +1,14 @@
-from utils.words import choose_secret_word
-from utils.stages import stages
+# from utils.words import choose_secret_word
+# from utils.stages import stages
 
 # secret_word = choose_secret_word()
 
 def init_state(secret: str, max_tries: int = 10) -> dict:
     display = encrypt(secret)
     guessed = set()
-    dict_state = {'secret': secret, 'display': display, 'guessed': guessed, 'wrong_guesses': 0, 'max_tries': max_tries, 'wrong letters': []}
+    dict_state = {'secret': secret, 'display': display,
+                  'guessed': guessed, 'wrong_guesses': 0,
+                  'max_tries': max_tries, 'wrong letters': []}
     return dict_state
     
 def encrypt(secret_word):

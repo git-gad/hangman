@@ -1,9 +1,9 @@
 from utils.stages import stages
 from utils.game import is_won
 
-def prompt_guess() -> str:
+def prompt_guess(state: dict) -> str:
     char = input('your guess: ')
-    while not char.isalpha() or len(list(char)) > 1:
+    while not char.isalpha() or len(list(char)) > 1 or char in state['wrong letters']:
         print('not valid')
         char = input('your guess: ')   
     return char
