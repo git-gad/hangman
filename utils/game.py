@@ -1,7 +1,7 @@
-from words import choose_secret_word
-from stages import stages
+from utils.words import choose_secret_word
+from utils.stages import stages
 
-secret_word = choose_secret_word()
+# secret_word = choose_secret_word()
 
 def init_state(secret: str, max_tries: int = 10) -> dict:
     display = encrypt(secret)
@@ -43,24 +43,24 @@ def is_won(state: dict):
 
 
 
-dict_state = init_state(secret_word)
+# dict_state = init_state(secret_word)
 
-while dict_state['wrong_guesses'] < dict_state['max_tries']:
-    char = input('your guess ')
-    while not char.isalpha() or char in dict_state['wrong letters'] or char in dict_state['guessed']:
-        print('not valid')
-        char = input('your guess ')
-    apply_guess(dict_state, char)
-    print(stages[dict_state['wrong_guesses']])
-    print(dict_state['display'][::-1])
-    # print(dict_state)
-    for char in dict_state['wrong letters']:
-        print(char, end=' ')
-    if is_won(dict_state):
-        print('you saved him\ncongratulations!!!')
-        break
-print('looseer')
-print(f'the word was {dict_state['secret']}')
+# while dict_state['wrong_guesses'] < dict_state['max_tries']:
+#     char = input('your guess ')
+#     while not char.isalpha() or char in dict_state['wrong letters'] or char in dict_state['guessed']:
+#         print('not valid')
+#         char = input('your guess ')
+#     apply_guess(dict_state, char)
+#     print(stages[dict_state['wrong_guesses']])
+#     print(dict_state['display'][::-1])
+#     # print(dict_state)
+#     for char in dict_state['wrong letters']:
+#         print(char, end=' ')
+#     if is_won(dict_state):
+#         print('you saved him\ncongratulations!!!')
+#         break
+# print('looseer')
+# print(f'the word was {dict_state["secret"]}')
     
 # print(apply_guess(dict_state, 'י'))
 
